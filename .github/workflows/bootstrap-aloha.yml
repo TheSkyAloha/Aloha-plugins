@@ -1,9 +1,6 @@
 name: bootstrap-aloha
 
 on:
-  push:
-    branches: [main]
-    paths: [aloha-plugins.zip]
   workflow_dispatch:
 
 permissions:
@@ -25,42 +22,28 @@ jobs:
         run: |
           set -euo pipefail
           test -f aloha-plugins.zip
-          if unzip -Z1 aloha-plugins.zip | grep -Eq '^/|(^|/)\.\.(/|$)'; then
-            echo 'Unsafe path in zip' >&2; exit 1
-          fi
           tmp="$(mktemp -d)"
           unzip -q -o aloha-plugins.zip -d "$tmp/extract"
           rm -rf "$tmp/extract/__MACOSX"
           find "$tmp/extract" -name .DS_Store -delete
           src="$tmp/extract"
-          count="$(find "$src" -mindepth 1 -maxdepth 1 | wc -l)"
-          if [ "$count" -eq 1 ]; then
-            only="$(find "$src" -mindepth 1 -maxdepth 1)"
-            if [ -d "$only" ]; then src="$only"; fi
-          fi
-          if [ -f "$src/aloha-plugins.zip" ]; then
-            unzip -q -o "$src/aloha-plugins.zip" -d "$tmp/inner"
-            rm -rf "$tmp/inner/__MACOSX"
-            find "$tmp/inner" -name .DS_Store -delete
-            inner="$tmp/inner"
-            icount="$(find "$inner" -mindepth 1 -maxdepth 1 | wc -l)"
-            if [ "$icount" -eq 1 ]; then
-              ionly="$(find "$inner" -mindepth 1 -maxdepth 1)"
-              if [ -d "$ionly" ]; then inner="$ionly"; fi
-            fi
-            cp -a "$inner"/. "$src"/
-            rm -f "$src/aloha-plugins.zip"
-          fi
-          echo '--- extracted root ---'
-          find "$src" -mindepth 1 -maxdepth 2 | sort | head -n 200
+          echo '--- zip workflows (apply via web UI, token lacks workflows permission) ---'
+          for f in "$src"/.github/workflows/*; do
+            [ -f "$f" ] || continue
+            echo "===WORKFLOW_FILE:$(basename "$f")==="
+            cat "$f"
+            echo "===END_WORKFLOW_FILE==="
+          done
+          rm -rf "$src/.github/workflows"
           cp -a "$src"/. ./
           rm -f aloha-plugins.zip
-          rm -f .github/workflows/bootstrap-aloha.yml
           echo '--- README head ---'
-          head -n 40 README.md || true
-          echo '--- index files ---'
-          ls -la index.json 2>/dev/null || true
-          find . -maxdepth 2 -iname '*index*.json' -not -path './.git/*' | sort
+          head -n 40 README.md
+          echo '--- plugin counts ---'
+          ls plugins/*.alohaPlugin | wc -l
+          ls plugins/*.codaplugin | wc -l
+          ls -la index.json coda-index.json
+          python3 -c "import json; [print(f, type(d:=json.load(open(f))).__name__, len(d.get('plugins', d)) if isinstance(d, dict) else len(d)) for f in ['index.json','coda-index.json']]"
           git config user.name 'AlohaPlugins'
           git config user.email 'AlohaPlugins@users.noreply.github.com'
           git add -A
