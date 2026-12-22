@@ -17,6 +17,7 @@ https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/coda-index.json
 ```
 
 两个索引内容相同，只是包扩展名不同（`.alohaPlugin` / `.codaplugin`，逐字节同包）。
+插件包统一放在 `plugins/` 文件夹，索引在仓库根目录，下载地址指向 `plugins/`。
 
 ## 插件列表
 

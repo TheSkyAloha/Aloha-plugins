@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM_INDEX = "https://raw.githubusercontent.com/meizijiu-18/coda-plugins/main/index.json"
 RAW_BASE = "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main"
+PLUGINS_DIR = ROOT / "plugins"
 OWN_IDS = {"aloha-channels", "youtube"}
 # filename stem per plugin id (own Aloha音源 ships as official-source.*)
 STEMS = {"aloha-channels": "official-source"}
@@ -38,7 +39,7 @@ def load_index(name):
 
 def entry_for(plugin, ext):
     e = dict(plugin)
-    e["url"] = f"{RAW_BASE}/{stem(plugin['id'])}.{ext}?v={plugin['version']}"
+    e["url"] = f"{RAW_BASE}/plugins/{stem(plugin['id'])}.{ext}?v={plugin['version']}"
     return e
 
 
@@ -54,7 +55,7 @@ def verify_local(plugins):
     bad = []
     for p in plugins:
         for ext in ("alohaPlugin", "codaplugin"):
-            f = ROOT / f"{stem(p['id'])}.{ext}"
+            f = PLUGINS_DIR / f"{stem(p['id'])}.{ext}"
             if not f.exists():
                 bad.append(f"missing {f.name}")
                 continue
@@ -100,7 +101,8 @@ def main():
             print(f"sha256/size mismatch for {p['id']}, aborting", file=sys.stderr)
             return 1
         for ext in ("alohaPlugin", "codaplugin"):
-            (ROOT / f"{stem(p['id'])}.{ext}").write_bytes(data)
+            PLUGINS_DIR.mkdir(exist_ok=True)
+            (PLUGINS_DIR / f"{stem(p['id'])}.{ext}").write_bytes(data)
         changed.append(f"{p['id']} {local['version'] if local else '-'} -> {p['version']}")
 
     plugins = own + mirrored
