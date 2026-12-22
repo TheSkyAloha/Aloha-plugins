@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Unpack prep2, move plugins, self-delete
+      - name: Unpack prep2, move plugins
         shell: bash
         run: |
           set -euo pipefail
@@ -42,7 +42,7 @@ jobs:
             cp -a "$src"/*.codaplugin "$src"/*.alohaPlugin plugins/ 2>/dev/null || true
             find "$src" -mindepth 1 -maxdepth 1 ! -name '*.codaplugin' ! -name '*.alohaPlugin' -exec cp -a {} ./ \;
           else
-            echo 'Unexpected zip structure: no plugins/ and no plugin packages at zip root'
+            echo 'Unexpected zip structure'
             exit 1
           fi
           echo "root plugin packages before delete:"
@@ -50,7 +50,20 @@ jobs:
           wc -l /tmp/root-pkgs.txt || true
           rm -f ./*.codaplugin ./*.alohaPlugin
           find plugins -name '.DS_Store' -delete
-          rm -f aloha-plugins-prep2.zip .github/workflows/bootstrap-pluginsdir.yml
+          rm -f aloha-plugins-prep2.zip
+          for f in .github/workflows/*.yml .github/workflows/*.yaml; do
+            [ -e "$f" ] || continue
+            if ! git diff --quiet -- "$f"; then
+              echo "stash workflow change: $f -> $(basename "$f").new"
+              cp "$f" "$(basename "$f").new"
+              git checkout -- "$f"
+            fi
+          done
+          for f in $(git ls-files --others --exclude-standard .github/workflows/); do
+            echo "stash new workflow: $f"
+            cp "$f" "$(basename "$f").new"
+            rm -f "$f"
+          done
           echo '=== plugins/ structure ==='
           find plugins -maxdepth 2 | sort
           echo "plugins files: $(find plugins -type f | wc -l)"
