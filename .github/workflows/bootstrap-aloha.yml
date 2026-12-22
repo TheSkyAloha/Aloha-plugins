@@ -27,7 +27,7 @@ jobs:
           rm -rf "$tmp/extract/__MACOSX"
           find "$tmp/extract" -name .DS_Store -delete
           src="$tmp/extract"
-          echo '--- zip workflows (apply via web UI, token lacks workflows permission) ---'
+          echo '--- zip workflows (apply via web UI) ---'
           for f in "$src"/.github/workflows/*; do
             [ -f "$f" ] || continue
             echo "===WORKFLOW_FILE:$(basename "$f")==="
@@ -35,15 +35,18 @@ jobs:
             echo "===END_WORKFLOW_FILE==="
           done
           rm -rf "$src/.github/workflows"
+          echo '--- extracted files ---'
+          (cd "$src" && find . -type f | sort)
           cp -a "$src"/. ./
           rm -f aloha-plugins.zip
           echo '--- README head ---'
-          head -n 40 README.md
-          echo '--- plugin counts ---'
-          ls plugins/*.alohaPlugin | wc -l
-          ls plugins/*.codaplugin | wc -l
-          ls -la index.json coda-index.json
-          python3 -c "import json; [print(f, type(d:=json.load(open(f))).__name__, len(d.get('plugins', d)) if isinstance(d, dict) else len(d)) for f in ['index.json','coda-index.json']]"
+          head -n 40 README.md || true
+          echo '--- counts ---'
+          find . -path ./.git -prune -o -type f -name '*.alohaPlugin' -print | sort
+          find . -path ./.git -prune -o -type f -name '*.alohaPlugin' -print | wc -l
+          find . -path ./.git -prune -o -type f -name '*.codaplugin' -print | wc -l
+          ls -la index.json coda-index.json || true
+          python3 -c "import json,os; [print(f, len(d.get('plugins', d)) if isinstance(d:=json.load(open(f)), dict) else len(d)) for f in ['index.json','coda-index.json'] if os.path.exists(f)]" || true
           git config user.name 'AlohaPlugins'
           git config user.email 'AlohaPlugins@users.noreply.github.com'
           git add -A
