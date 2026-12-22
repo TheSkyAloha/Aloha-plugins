@@ -1,10 +1,8 @@
 name: sync-upstream
 
-# 从上游 coda-plugins 同步插件：跑 scripts/sync-upstream.py
-# 每天定时跑，也可手动触发（Actions 页点 Run workflow）
 on:
   schedule:
-    - cron: "17 3 * * *"   # 每天 UTC 03:17
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,22 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: 同步上游插件
         run: python3 scripts/sync-upstream.py
-
       - name: 提交变更（如有）
         run: |
           git config user.name "AlohaPlugins"
           git config user.email "AlohaPlugins@users.noreply.github.com"
           git add -A
-          if git diff --cached --quiet; then
-            echo "上游无更新，不提交"
-            exit 0
-          fi
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "sync: 同步上游插件"
-          for i in 1 2 3; do
-            git pull --rebase origin main && git push origin main && exit 0
-            sleep 5
-          done
-          exit 1
+          git pull --rebase origin main && git push origin main
