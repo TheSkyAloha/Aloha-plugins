@@ -1,101 +1,40 @@
-name: sync-upstream-plugins
+name: sync-upstream
 
-# 定期拉取上游新版：一是下面 UPSTREAMS 里登记的 update.json，
-# 二是群里发过 index.json / .codaplugin 直链、被记进 state/sources.json 的那些来源
-# 另外机器人里的 /sync 指令也是直接 dispatch 跑这个工作流（立即核一遍）
+# 从上游 coda-plugins 同步插件：跑 scripts/sync-upstream.py
+# 每天定时跑，也可手动触发（Actions 页点 Run workflow）
 on:
   schedule:
-    # 每 6 小时检查一次（UTC 时间）
-    - cron: "0 */6 * * *"
+    - cron: "17 3 * * *"   # 每天 UTC 03:17
   workflow_dispatch:
-
-# 跟收件工作流共用一把锁，避免两边同时改 plugins / state 撞车
-concurrency:
-  group: tg-ingest
-  cancel-in-progress: false
 
 permissions:
   contents: write
 
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
 jobs:
   sync:
-    name: 同步上游插件
     runs-on: ubuntu-latest
-    timeout-minutes: 15
     steps:
-      - name: 检出仓库
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: 检查并下载上游新版
-        env:
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_KV_NAMESPACE: ${{ secrets.CF_KV_NAMESPACE }}
-        run: python3 tools/sync_upstream.py
+      - name: 同步上游插件
+        run: python3 scripts/sync-upstream.py
 
-      - name: 重建 index.json
-        id: build
+      - name: 提交变更（如有）
         run: |
-          if [ -z "$(git status --porcelain -- plugins)" ]; then
-            echo "上游无新版本，跳过"
-            echo "changed=false" >> "$GITHUB_OUTPUT"
+          git config user.name "AlohaPlugins"
+          git config user.email "AlohaPlugins@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "上游无更新，不提交"
             exit 0
           fi
-          python3 tools/build_index.py
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      - name: 提交并推送
-        if: steps.build.outputs.changed == 'true'
-        env:
-          CF_KV_NAMESPACE: ${{ secrets.CF_KV_NAMESPACE }}
-        run: |
-          git config user.name "coda-plugins bot"
-          git config user.email "actions@users.noreply.github.com"
-          if [ -n "$CF_KV_NAMESPACE" ]; then
-            git rm -r --cached state >/dev/null 2>&1 || true
-            git add index.json plugins updates
-          else
-            git add index.json plugins updates state
-          fi
-          git commit -m "自动同步上游插件 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git commit -m "sync: 同步上游插件"
           for i in 1 2 3; do
-            git fetch origin main
-            if git rebase origin/main && git push; then
-              echo "push 成功（第 $i 次）"
-              exit 0
-            fi
-            git rebase --abort 2>/dev/null || true
-            git pull --rebase origin main 2>/dev/null || true
-            sleep 2
+            git pull --rebase origin main && git push origin main && exit 0
+            sleep 5
           done
-          echo "三次都推不上去"
           exit 1
-
-      # 群里用的「国内镜像」是 Worker 反代（缓存 5 分钟），推完顺手打一下让它立即回源
-      - name: 预热自建镜像
-        if: steps.build.outputs.changed == 'true'
-        run: curl -fsS "https://coda-plugins-bot.2849846457.workers.dev/index.json" -o /dev/null || true
-
-      # 巡检结果推到私聊：有新版本/报错才发；UTC 0 点那轮补一条「今天一切正常」的日报
-      - name: 推送本轮日志
-        if: success()
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_NOTIFY_CHAT_ID: ${{ secrets.TG_NOTIFY_CHAT_ID }}
-          GITHUB_TOKEN: ${{ github.token }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_KV_NAMESPACE: ${{ secrets.CF_KV_NAMESPACE }}
-        run: python3 tools/notify.py
-
-      # 偶发一次失败不吵：notify.py 自己查运行历史，连续挂到第 3 次才推
-      - name: 失败时也报一声
-        if: failure()
-        env:
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_NOTIFY_CHAT_ID: ${{ secrets.TG_NOTIFY_CHAT_ID }}
-          GITHUB_TOKEN: ${{ github.token }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_KV_NAMESPACE: ${{ secrets.CF_KV_NAMESPACE }}
-        run: python3 tools/notify.py --fail
