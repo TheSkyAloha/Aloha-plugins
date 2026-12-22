@@ -1,0 +1,64 @@
+name: bootstrap-pluginsdir
+on:
+  push:
+    branches: [main]
+    paths: ['aloha-plugins-prep2.zip']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bootstrap-pluginsdir
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Unpack prep2, move plugins, self-delete
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f aloha-plugins-prep2.zip
+          unzip -l aloha-plugins-prep2.zip
+          rm -rf /tmp/unpacked && mkdir -p /tmp/unpacked
+          unzip -q aloha-plugins-prep2.zip -d /tmp/unpacked
+          find /tmp/unpacked -name '.DS_Store' -delete
+          rm -rf /tmp/unpacked/__MACOSX
+          src=/tmp/unpacked
+          count=$(find "$src" -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ]; then
+            only=$(find "$src" -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ] && [ "$(basename "$only")" != "plugins" ]; then src="$only"; fi
+          fi
+          echo "src=$src"
+          find "$src" -maxdepth 2 | sort
+          if [ -d "$src/plugins" ]; then
+            rm -rf plugins
+            cp -a "$src"/. ./
+          elif compgen -G "$src/*.codaplugin" >/dev/null || compgen -G "$src/*.alohaPlugin" >/dev/null; then
+            rm -rf plugins && mkdir -p plugins
+            cp -a "$src"/*.codaplugin "$src"/*.alohaPlugin plugins/ 2>/dev/null || true
+            find "$src" -mindepth 1 -maxdepth 1 ! -name '*.codaplugin' ! -name '*.alohaPlugin' -exec cp -a {} ./ \;
+          else
+            echo 'Unexpected zip structure: no plugins/ and no plugin packages at zip root'
+            exit 1
+          fi
+          echo "root plugin packages before delete:"
+          ls -1 ./*.codaplugin ./*.alohaPlugin 2>/dev/null | tee /tmp/root-pkgs.txt || true
+          wc -l /tmp/root-pkgs.txt || true
+          rm -f ./*.codaplugin ./*.alohaPlugin
+          find plugins -name '.DS_Store' -delete
+          rm -f aloha-plugins-prep2.zip .github/workflows/bootstrap-pluginsdir.yml
+          echo '=== plugins/ structure ==='
+          find plugins -maxdepth 2 | sort
+          echo "plugins files: $(find plugins -type f | wc -l)"
+          echo "root plugin packages after delete: $(ls -1 ./*.codaplugin ./*.alohaPlugin 2>/dev/null | wc -l)"
+          git config user.name 'TheSkyAloha'
+          git config user.email 'TheSkyAloha@users.noreply.github.com'
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo 'no changes'; exit 0; fi
+          git commit -m 'PluginsDir'
+          git push
