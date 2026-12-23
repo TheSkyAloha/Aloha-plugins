@@ -1,0 +1,47 @@
+name: bootstrap-prep3
+on:
+  push:
+    branches: [main]
+    paths: [aloha-plugins-prep3.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Unpack prep3 and commit
+        run: |
+          set -e
+          rm -rf /tmp/unpack && mkdir -p /tmp/unpack
+          unzip -q -o aloha-plugins-prep3.zip -d /tmp/unpack
+          find /tmp/unpack -type f | sort
+          SRC=/tmp/unpack
+          if [ ! -e "$SRC/index.json" ] && [ ! -d "$SRC/plugins" ]; then
+            COUNT=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d | wc -l)
+            FILES=$(find "$SRC" -mindepth 1 -maxdepth 1 -type f | wc -l)
+            if [ "$COUNT" = "1" ] && [ "$FILES" = "0" ]; then SRC=$(find "$SRC" -mindepth 1 -maxdepth 1 -type d); fi
+          fi
+          echo "SRC=$SRC"
+          rm -f index.json plugins/*.alohaPlugin
+          cp -a "$SRC"/. .
+          if [ ! -d "$SRC/plugins" ]; then
+            mkdir -p plugins
+            for f in *.alohaPlugin; do [ -e "$f" ] && mv "$f" plugins/; done
+          fi
+          rm -f aloha-plugins-prep3.zip
+          for f in $(git diff --name-only -- .github/workflows) $(git ls-files --others --exclude-standard -- .github/workflows); do
+            if [ "$f" != ".github/workflows/bootstrap-prep3.yml" ] && [ -f "$f" ]; then cp "$f" "$f.new"; echo "stashed $f"; fi
+          done
+          git checkout -- .github/workflows 2>/dev/null || true
+          git clean -fd .github/workflows -e '*.new' 2>/dev/null || true
+          ls -la index.json plugins/ || true
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A
+          git status --short
+          git diff --cached --quiet || git commit -m "prep3: overwrite index.json and plugins"
+          git push origin HEAD:main
