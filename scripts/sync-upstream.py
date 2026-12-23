@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Sync mirrored plugins from upstream into this repo and rebuild both indexes.
+"""Sync mirrored plugins from upstream into this repo and rebuild the index.
+
+Packages use Coda's `.codaplugin` extension only (Jack 2026-12-22);
+the single index is `coda-index.json`, shared by Aloha and Coda.
 
 Own plugins (aloha-channels, youtube) are never overwritten by upstream:
 upstream aloha-channels is a third-party build and must be diffed by hand
@@ -44,17 +47,16 @@ def entry_for(plugin, ext):
 
 
 def write_indexes(plugins):
-    for name, ext in (("index.json", "alohaPlugin"), ("coda-index.json", "codaplugin")):
-        doc = {"name": "Aloha 插件源", "plugins": [entry_for(p, ext) for p in plugins]}
-        (ROOT / name).write_text(
-            json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+    doc = {"name": "Aloha 插件源", "plugins": [entry_for(p, "codaplugin") for p in plugins]}
+    (ROOT / "coda-index.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 def verify_local(plugins):
     bad = []
     for p in plugins:
-        for ext in ("alohaPlugin", "codaplugin"):
+        for ext in ("codaplugin",):
             f = PLUGINS_DIR / f"{stem(p['id'])}.{ext}"
             if not f.exists():
                 bad.append(f"missing {f.name}")
@@ -77,7 +79,7 @@ def main():
                     help="only verify local packages and rebuild indexes, no network")
     args = ap.parse_args()
 
-    current = load_index("index.json")["plugins"]
+    current = load_index("coda-index.json")["plugins"]
     own = [p for p in current if p["id"] in OWN_IDS]
 
     if args.offline:
@@ -86,7 +88,7 @@ def main():
             print("\n".join(bad), file=sys.stderr)
             return 1
         write_indexes(current)
-        print(f"offline OK: {len(current)} plugins verified, indexes rebuilt")
+        print(f"offline OK: {len(current)} plugins verified, index rebuilt")
         return 0
 
     upstream = json.loads(fetch(UPSTREAM_INDEX))["plugins"]
@@ -100,9 +102,8 @@ def main():
         if sha256(data) != p["sha256"] or len(data) != p["size"]:
             print(f"sha256/size mismatch for {p['id']}, aborting", file=sys.stderr)
             return 1
-        for ext in ("alohaPlugin", "codaplugin"):
-            PLUGINS_DIR.mkdir(exist_ok=True)
-            (PLUGINS_DIR / f"{stem(p['id'])}.{ext}").write_bytes(data)
+        PLUGINS_DIR.mkdir(exist_ok=True)
+        (PLUGINS_DIR / f"{stem(p['id'])}.codaplugin").write_bytes(data)
         changed.append(f"{p['id']} {local['version'] if local else '-'} -> {p['version']}")
 
     plugins = own + mirrored
