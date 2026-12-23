@@ -4,9 +4,7 @@
 Packages use Coda's `.codaplugin` extension only (Jack 2026-12-22);
 the single index is `coda-index.json`, shared by Aloha and Coda.
 
-Own/retained plugins are never overwritten by upstream: aloha-channels
-and youtube are ours; applemusic-cn and asmrgay are retained local
-packages (GJY1026 does not carry them, so they no longer auto-update).
+
 Mirrored plugins keep their upstream id/author/license notes verbatim;
 only the download URL is rewritten to this repo.
 
@@ -30,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM_INDEX = "https://raw.githubusercontent.com/GJY1026/coda-plugins/main/index.json"
 RAW_BASE = "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main"
 PLUGINS_DIR = ROOT / "plugins"
-OWN_IDS = {"aloha-channels", "youtube", "applemusic-cn", "asmrgay"}
+OWN_IDS = {"aloha-channels", "youtube"}
 STEMS = {"aloha-channels": "official-source"}
 
 
