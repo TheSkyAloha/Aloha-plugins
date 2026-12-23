@@ -6,8 +6,19 @@ the single index is `coda-index.json`, shared by Aloha and Coda.
 
 Own plugins (aloha-channels, youtube) are never overwritten by upstream:
 upstream aloha-channels is a third-party build and must be diffed by hand
-before adoption. The other 14 plugins keep their upstream id/author/license
+before adoption. The other plugins keep their upstream id/author/license
 notes verbatim; only the download URL is rewritten to this repo.
+
+Automatic pull chain (no Telegram secrets needed in this repo):
+Telegram group -> @CodaXiaoZhuLiBot webhook -> GJY1026's Cloudflare
+Worker -> repository_dispatch -> GJY1026/coda-plugins tg-ingest
+Actions -> GJY1026 index.json -> this script (scheduled in
+sync-upstream.yml). GJY1026 is the primary source because it is the
+repo the bot actually ingests into; meizijiu-18 is only a fallback
+for ids GJY1026 does not carry (applemusic-cn, asmrgay). The forked
+tg-ingest.yml in this repo cannot pull by itself: it has no
+TG_BOT_TOKEN/TG_CHAT_ID/CF_* secrets and no Worker of its own, and
+the bot's webhook points at GJY1026's Worker, not here.
 """
 import argparse
 import hashlib
@@ -17,7 +28,11 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UPSTREAM_INDEX = "https://raw.githubusercontent.com/meizijiu-18/coda-plugins/main/index.json"
+# Primary first: on duplicate ids the earlier index wins.
+UPSTREAM_INDEXES = [
+    "https://raw.githubusercontent.com/GJY1026/coda-plugins/main/index.json",
+    "https://raw.githubusercontent.com/meizijiu-18/coda-plugins/main/index.json",
+]
 RAW_BASE = "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main"
 PLUGINS_DIR = ROOT / "plugins"
 OWN_IDS = {"aloha-channels", "youtube"}
@@ -91,8 +106,13 @@ def main():
         print(f"offline OK: {len(current)} plugins verified, index rebuilt")
         return 0
 
-    upstream = json.loads(fetch(UPSTREAM_INDEX))["plugins"]
-    mirrored = [p for p in upstream if p["id"] not in OWN_IDS]
+    by_id = {}
+    for index_url in UPSTREAM_INDEXES:
+        for p in json.loads(fetch(index_url))["plugins"]:
+            if p["id"] not in OWN_IDS and p["id"] not in by_id:
+                by_id[p["id"]] = p
+                print(f"upstream {p['id']} {p['version']} <- {index_url}")
+    mirrored = list(by_id.values())
     changed = []
     for p in mirrored:
         local = next((c for c in current if c["id"] == p["id"]), None)
