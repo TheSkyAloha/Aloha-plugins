@@ -33,7 +33,141 @@
       "author": "锅小洋",
       "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/applemusic.codaplugin?v=5.1.5",
       "sha256": "d82d6849c5fff9b0edd609432e7d5de70c0ccd7786e683879ea7fd66863ef52e",
+      "channel": "stable",
+      "tag": "正式版",
       "size": 499912
+    },
+    {
+      "id": "bilibili",
+      "name": "Bilibili",
+      "version": "1.2.6",
+      "description": "听哔哩哔哩音乐区、热歌、合集与多 P 视频，支持短信登录、扫码登录和收藏夹同步。",
+      "author": "FeoEarth",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/bilibili.codaplugin?v=1.2.6",
+      "sha256": "d68a68f0b937b1dc72e24d83c21813aef415d58a8bed5f523a276f53f9701d53",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 53944
+    },
+    {
+      "id": "bodian",
+      "name": "波点音乐",
+      "version": "1.0.2",
+      "description": "接入波点音乐，支持扫码登录、曲库与歌单管理、搜索、首页推荐、排行榜与发现浏览。按登录账号权限支持标准至 Hi-Res、臻品音质、臻品全景声及臻品母带播放，并提供逐字歌词与评论。请求签名与登录流程移植自 bodian-music-api（AGPL-3.0）。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/bodian.codaplugin?v=1.0.2",
+      "sha256": "d5115156f00ab303f95cd5f076a319b164fc8bc52b94d4b6a7d2c3eb610e0f7d",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 16685
+    },
+    {
+      "id": "emby",
+      "name": "Emby",
+      "version": "1.0.6",
+      "description": "用服务器账号或 Emby Connect 听音乐和视频。支持搜索、专辑、歌手、只读歌单和收藏。",
+      "author": "FeoEarth",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/emby.codaplugin?v=1.0.6",
+      "sha256": "f7e413c75af8706e79423d35c65f877025624eb6b9bc8de9f3c4b6f4de61109b",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 25316
+    },
+    {
+      "id": "kugou",
+      "name": "酷狗音乐",
+      "version": "1.1.0",
+      "description": "接入酷狗音乐，支持扫码与短信登录、曲库与歌单管理、搜索、首页推荐、每日推荐、私人漫游、排行榜、歌单广场、新碟与热门歌手。按登录账号权限支持标准至 Hi-Res、蝰蛇全景声及蝰蛇母带播放，并提供歌词、评论、播放历史与听歌排行、云盘管理及播放记录上报。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/kugou.codaplugin?v=1.1.0",
+      "sha256": "207ab9bae8aa2f217a7d1083b6e6f2e7fa132a203cab3a3fb549448d683b282b",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 41066
+    },
+    {
+      "id": "kuwo",
+      "name": "酷我音乐",
+      "version": "1.20.6",
+      "description": "接入酷我音乐：App 扫码 + 手机号登录（面板里直接填手机号、图形码、短信码，不用跳网页）。首页给每日推荐、猜你喜欢、新歌推荐、排行榜、推荐歌单；每日推荐按日期每天换一批，猜你喜欢按喜欢的歌找同类。个人库给我喜欢、最近播放、我创建的歌单、收藏的歌单；头像右侧的云盘按钮进酷我云盘，能看容量、列云盘歌曲、删除云盘文件，按原文件播放。头像昵称读账号资料接口，会员读酷我 App 的账号会员接口，按 超级VIP / 豪华VIP / VIP会员 / 音乐包 的到期时间给出档位，全为 0 即非会员。歌单详情走网页歌单接口（带登录 Cookie 与 uid，私密歌单也能读），原生接口兜底，兼容 id/rid 两套字段。音质五档按账号实测，无损/超品必须是真 flac 地址，没权限的档灰掉不可点。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/kuwo.codaplugin?v=1.20.6",
+      "sha256": "cbd9123c8f592923a275a0e651df263344ac144b48fcf4479fc885c519b53422",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 34950
+    },
+    {
+      "id": "migu",
+      "name": "咪咕音乐",
+      "version": "0.9.7",
+      "description": "接入咪咕音乐，登录支持短信验证码（RSA 加密手机号与验证码、图形码兜底）与咪咕通行证扫码两种方式，并提供登录态保活与校验、会员状态读取、搜索、歌曲信息与歌词、试听地址解析。登录模块按 QQ 音乐 / 酷狗插件的 auth@1 契约实现。取流后按文件体积与时长反算实际码率，档位明显虚高（如无权限时咪咕只给 128kbps 试听）就按真实档位标注，避免被宿主当成母带缓存。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/migu.codaplugin?v=0.9.7",
+      "sha256": "a995dc115acf8556e928f9d8e149977ef602c12e32f14a3db78252304aac3738",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 91295
+    },
+    {
+      "id": "netease",
+      "name": "网易云音乐",
+      "version": "1.1.0",
+      "description": "接入网易云音乐，支持扫码、短信与网页登录、曲库与歌单管理、搜索、首页推荐、每日推荐、私人漫游、心动模式、排行榜与歌单广场。按登录账号权限支持标准至 Hi-Res、高清臻音、沉浸环绕声及超清母带播放，并提供逐字歌词与翻译、评论、听歌排行、云盘管理与听歌记录上报。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/netease.codaplugin?v=1.1.0",
+      "sha256": "5d1d3adb2084dfe86462c0d597fea4f27029e40b9d09180f5efc3ed43d8414ff",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 28418
+    },
+    {
+      "id": "qishui",
+      "name": "汽水音乐",
+      "version": "1.1.1",
+      "description": "接入汽水音乐，支持扫码与短信登录、曲库与歌单管理、搜索、首页推荐、电台、排行榜与发现浏览。按登录账号权限支持标准至 Hi-Res 及全景声播放，并提供逐字歌词与评论。协议参考 guowenye/qishui-api（MIT）、libresoda（AGPL-3.0）与 SodaM 的公开签名服务。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/qishui.codaplugin?v=1.1.1",
+      "sha256": "bf823f6fc06f43e58b5e6408528c1e400ecabd1535e1be303a559735804e7364",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 77450
+    },
+    {
+      "id": "qq",
+      "name": "QQ 音乐",
+      "version": "1.1.0",
+      "description": "接入 QQ 音乐，支持 QQ 与微信扫码、短信及网页登录、曲库与歌单管理、搜索、首页推荐、每日 30 首、猜你喜欢、雷达电台、排行榜、歌单分类、新碟与歌手浏览。按登录账号权限支持标准至 Hi-Res、臻品音质、臻品全景声及臻品母带播放，并提供歌词与翻译、评论、听歌排行与微云音乐。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/qq.codaplugin?v=1.1.0",
+      "sha256": "a54ead24e9904ba8a87d4334378933d1267a825b1c59e8d048a0db72359503fb",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 41621
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "version": "1.0.0",
+      "description": "接入 Spotify 的搜索、推荐、歌单、专辑、歌词与收藏同步，需要登录。不提供音源：播放时由 Coda 在其他已启用的平台和自定义音源里匹配同一首歌。未登录时，可在搜索的「歌单」里粘贴 Spotify 歌单链接查看公开歌单（最多前 100 首）。登录与请求方式参照 folia-major（AGPL-3.0）：使用 Spotify 桌面客户端的授权身份和未公开的接口，并非 Spotify 官方支持的接入方式，可能随时失效。",
+      "author": "coda-plugins",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/spotify.codaplugin?v=1.0.0",
+      "sha256": "c7b4cab534f2d3c71d28f1f6c9790ec29ee7c7f598734531b26f977338143a2f",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 16084
+    },
+    {
+      "id": "youtube-music",
+      "name": "YouTube Music",
+      "version": "1.2.9",
+      "description": "非官方 YouTube Music，支持音乐库、歌词和公开视频搜索。部分曲目需用官方播放器。",
+      "author": "FeoEarth",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/youtube-music.codaplugin?v=1.2.9",
+      "sha256": "f4f15357a067adeac5af873c1e5a45de53c5ef41ead9781fbdfaaa1069956d28",
+      "channel": "stable",
+      "tag": "正式版",
+      "size": 77547
     },
     {
       "id": "applemusic-cn",
@@ -54,116 +188,6 @@
       "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/asmrgay.codaplugin?v=1.0.0",
       "sha256": "686128fa9fbd795864c291622da48f437beb8bda7ee60e1a0ba0cdcb2877f814",
       "size": 10360
-    },
-    {
-      "id": "bilibili",
-      "name": "Bilibili",
-      "version": "1.2.6",
-      "description": "听哔哩哔哩音乐区、热歌、合集与多 P 视频，支持短信登录、扫码登录和收藏夹同步。",
-      "author": "FeoEarth",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/bilibili.codaplugin?v=1.2.6",
-      "sha256": "d68a68f0b937b1dc72e24d83c21813aef415d58a8bed5f523a276f53f9701d53",
-      "size": 53944
-    },
-    {
-      "id": "bodian",
-      "name": "波点音乐",
-      "version": "1.0.2",
-      "description": "接入波点音乐，支持扫码登录、曲库与歌单管理、搜索、首页推荐、排行榜与发现浏览。按登录账号权限支持标准至 Hi-Res、臻品音质、臻品全景声及臻品母带播放，并提供逐字歌词与评论。请求签名与登录流程移植自 bodian-music-api（AGPL-3.0）。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/bodian.codaplugin?v=1.0.2",
-      "sha256": "d5115156f00ab303f95cd5f076a319b164fc8bc52b94d4b6a7d2c3eb610e0f7d",
-      "size": 16685
-    },
-    {
-      "id": "emby",
-      "name": "Emby",
-      "version": "1.0.6",
-      "description": "用服务器账号或 Emby Connect 听音乐和视频。支持搜索、专辑、歌手、只读歌单和收藏。",
-      "author": "FeoEarth",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/emby.codaplugin?v=1.0.6",
-      "sha256": "f7e413c75af8706e79423d35c65f877025624eb6b9bc8de9f3c4b6f4de61109b",
-      "size": 25316
-    },
-    {
-      "id": "kugou",
-      "name": "酷狗音乐",
-      "version": "1.1.0",
-      "description": "接入酷狗音乐，支持扫码与短信登录、曲库与歌单管理、搜索、首页推荐、每日推荐、私人漫游、排行榜、歌单广场、新碟与热门歌手。按登录账号权限支持标准至 Hi-Res、蝰蛇全景声及蝰蛇母带播放，并提供歌词、评论、播放历史与听歌排行、云盘管理及播放记录上报。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/kugou.codaplugin?v=1.1.0",
-      "sha256": "207ab9bae8aa2f217a7d1083b6e6f2e7fa132a203cab3a3fb549448d683b282b",
-      "size": 41066
-    },
-    {
-      "id": "kuwo",
-      "name": "酷我音乐",
-      "version": "1.20.6",
-      "description": "接入酷我音乐：App 扫码 + 手机号登录（面板里直接填手机号、图形码、短信码，不用跳网页）。首页给每日推荐、猜你喜欢、新歌推荐、排行榜、推荐歌单；每日推荐按日期每天换一批，猜你喜欢按喜欢的歌找同类。个人库给我喜欢、最近播放、我创建的歌单、收藏的歌单；头像右侧的云盘按钮进酷我云盘，能看容量、列云盘歌曲、删除云盘文件，按原文件播放。头像昵称读账号资料接口，会员读酷我 App 的账号会员接口，按 超级VIP / 豪华VIP / VIP会员 / 音乐包 的到期时间给出档位，全为 0 即非会员。歌单详情走网页歌单接口（带登录 Cookie 与 uid，私密歌单也能读），原生接口兜底，兼容 id/rid 两套字段。音质五档按账号实测，无损/超品必须是真 flac 地址，没权限的档灰掉不可点。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/kuwo.codaplugin?v=1.20.6",
-      "sha256": "cbd9123c8f592923a275a0e651df263344ac144b48fcf4479fc885c519b53422",
-      "size": 34950
-    },
-    {
-      "id": "migu",
-      "name": "咪咕音乐",
-      "version": "0.9.7",
-      "description": "接入咪咕音乐，登录支持短信验证码（RSA 加密手机号与验证码、图形码兜底）与咪咕通行证扫码两种方式，并提供登录态保活与校验、会员状态读取、搜索、歌曲信息与歌词、试听地址解析。登录模块按 QQ 音乐 / 酷狗插件的 auth@1 契约实现。取流后按文件体积与时长反算实际码率，档位明显虚高（如无权限时咪咕只给 128kbps 试听）就按真实档位标注，避免被宿主当成母带缓存。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/migu.codaplugin?v=0.9.7",
-      "sha256": "a995dc115acf8556e928f9d8e149977ef602c12e32f14a3db78252304aac3738",
-      "size": 91295
-    },
-    {
-      "id": "netease",
-      "name": "网易云音乐",
-      "version": "1.1.0",
-      "description": "接入网易云音乐，支持扫码、短信与网页登录、曲库与歌单管理、搜索、首页推荐、每日推荐、私人漫游、心动模式、排行榜与歌单广场。按登录账号权限支持标准至 Hi-Res、高清臻音、沉浸环绕声及超清母带播放，并提供逐字歌词与翻译、评论、听歌排行、云盘管理与听歌记录上报。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/netease.codaplugin?v=1.1.0",
-      "sha256": "5d1d3adb2084dfe86462c0d597fea4f27029e40b9d09180f5efc3ed43d8414ff",
-      "size": 28418
-    },
-    {
-      "id": "qishui",
-      "name": "汽水音乐",
-      "version": "1.1.1",
-      "description": "接入汽水音乐，支持扫码与短信登录、曲库与歌单管理、搜索、首页推荐、电台、排行榜与发现浏览。按登录账号权限支持标准至 Hi-Res 及全景声播放，并提供逐字歌词与评论。协议参考 guowenye/qishui-api（MIT）、libresoda（AGPL-3.0）与 SodaM 的公开签名服务。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/qishui.codaplugin?v=1.1.1",
-      "sha256": "bf823f6fc06f43e58b5e6408528c1e400ecabd1535e1be303a559735804e7364",
-      "size": 77450
-    },
-    {
-      "id": "qq",
-      "name": "QQ 音乐",
-      "version": "1.1.0",
-      "description": "接入 QQ 音乐，支持 QQ 与微信扫码、短信及网页登录、曲库与歌单管理、搜索、首页推荐、每日 30 首、猜你喜欢、雷达电台、排行榜、歌单分类、新碟与歌手浏览。按登录账号权限支持标准至 Hi-Res、臻品音质、臻品全景声及臻品母带播放，并提供歌词与翻译、评论、听歌排行与微云音乐。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/qq.codaplugin?v=1.1.0",
-      "sha256": "a54ead24e9904ba8a87d4334378933d1267a825b1c59e8d048a0db72359503fb",
-      "size": 41621
-    },
-    {
-      "id": "spotify",
-      "name": "Spotify",
-      "version": "1.0.0",
-      "description": "接入 Spotify 的搜索、推荐、歌单、专辑、歌词与收藏同步，需要登录。不提供音源：播放时由 Coda 在其他已启用的平台和自定义音源里匹配同一首歌。未登录时，可在搜索的「歌单」里粘贴 Spotify 歌单链接查看公开歌单（最多前 100 首）。登录与请求方式参照 folia-major（AGPL-3.0）：使用 Spotify 桌面客户端的授权身份和未公开的接口，并非 Spotify 官方支持的接入方式，可能随时失效。",
-      "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/spotify.codaplugin?v=1.0.0",
-      "sha256": "c7b4cab534f2d3c71d28f1f6c9790ec29ee7c7f598734531b26f977338143a2f",
-      "size": 16084
-    },
-    {
-      "id": "youtube-music",
-      "name": "YouTube Music",
-      "version": "1.2.9",
-      "description": "非官方 YouTube Music，支持音乐库、歌词和公开视频搜索。部分曲目需用官方播放器。",
-      "author": "FeoEarth",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/youtube-music.codaplugin?v=1.2.9",
-      "sha256": "f4f15357a067adeac5af873c1e5a45de53c5ef41ead9781fbdfaaa1069956d28",
-      "size": 77547
     }
   ]
 }
