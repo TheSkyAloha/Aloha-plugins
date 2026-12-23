@@ -41,7 +41,7 @@ def load_index(name):
 
 
 def entry_for(plugin, ext):
-    e = dict(plugin)
+    e = dict(plugin); e.setdefault("size", (PLUGINS_DIR / f"{stem(plugin['id'])}.{ext}").stat().st_size)
     e["url"] = f"{RAW_BASE}/plugins/{stem(plugin['id'])}.{ext}?v={plugin['version']}"
     return e
 
@@ -62,7 +62,7 @@ def verify_local(plugins):
                 bad.append(f"missing {f.name}")
                 continue
             data = f.read_bytes()
-            if sha256(data) != p["sha256"] or len(data) != p["size"]:
+            if sha256(data) != p["sha256"] or len(data) != p.get("size", len(data)):
                 bad.append(f"mismatch {f.name}")
     return bad
 
@@ -99,7 +99,7 @@ def main():
         if local and local["version"] == p["version"] and local["sha256"] == p["sha256"]:
             continue
         data = fetch(p["url"])
-        if sha256(data) != p["sha256"] or len(data) != p["size"]:
+        if sha256(data) != p["sha256"] or len(data) != p.get("size", len(data)):
             print(f"sha256/size mismatch for {p['id']}, aborting", file=sys.stderr)
             return 1
         PLUGINS_DIR.mkdir(exist_ok=True)
