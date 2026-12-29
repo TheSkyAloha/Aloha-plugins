@@ -112,14 +112,14 @@
     {
       "id": "myserver",
       "name": "我的服务器",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "连接自己的 Navidrome 和 Jellyfin 服务器听音乐，两个音源可同时登录。支持搜索、专辑、歌手、歌单、收藏与随机播放。",
       "author": "HAo Studio",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/myserver.codaplugin?v=1.1.2",
-      "sha256": "a1d6cd797b77746e9beff542586318ab03b192a26ab695f8c60074073ebd3360",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/myserver.codaplugin?v=1.1.3",
+      "sha256": "675c7fa1b6ae99182a5cf262c929e26aa39edac63d2811dfd31c75d7a455e66f",
       "channel": "stable",
       "tag": "正式版",
-      "size": 13264
+      "size": 13322
     },
     {
       "id": "netease",
@@ -184,14 +184,14 @@
     {
       "id": "webdav",
       "name": "WebDAV 网盘",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "连接自己的 WebDAV 网盘或 NAS 听音乐：坚果云、Nextcloud、群晖、AList 都可以。浏览文件夹、搜索全目录、同名歌词文件自动匹配。",
       "author": "HAo Studio",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/webdav.codaplugin?v=1.0.0",
-      "sha256": "1b46110aae2d055782eba70a99c2630a6fc950052b369b40ad13447ad33fb7b1",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/webdav.codaplugin?v=1.0.1",
+      "sha256": "e9c1196547b55e4cff62b3338967841080da0e5cb45019818cbc00cd9d2280df",
       "channel": "stable",
       "tag": "正式版",
-      "size": 18220
+      "size": 18069
     },
     {
       "id": "youtube-music",
