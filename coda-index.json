@@ -136,14 +136,14 @@
     {
       "id": "netease",
       "name": "网易云音乐",
-      "version": "1.1.0",
+      "version": "1.1.2",
       "description": "接入网易云音乐，支持扫码、短信与网页登录、曲库与歌单管理、搜索、首页推荐、每日推荐、私人漫游、心动模式、排行榜与歌单广场。按登录账号权限支持标准至 Hi-Res、高清臻音、沉浸环绕声及超清母带播放，并提供逐字歌词与翻译、评论、听歌排行、云盘管理与听歌记录上报。",
       "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/netease.codaplugin?v=1.1.0",
-      "sha256": "5d1d3adb2084dfe86462c0d597fea4f27029e40b9d09180f5efc3ed43d8414ff",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/netease.codaplugin?v=1.1.2",
+      "sha256": "edc7749a28068060cd39f3674c2ef0c7b941ffc218c0d72eb084600c1a2cebaa",
       "channel": "stable",
       "tag": "正式版",
-      "size": 28418
+      "size": 28771
     },
     {
       "id": "podcast",
@@ -172,14 +172,14 @@
     {
       "id": "qq",
       "name": "QQ 音乐",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "接入 QQ 音乐，支持 QQ 与微信扫码、短信及网页登录、曲库与歌单管理、搜索、首页推荐、每日 30 首、猜你喜欢、雷达电台、排行榜、歌单分类、新碟与歌手浏览。按登录账号权限支持标准至 Hi-Res、臻品音质、臻品全景声及臻品母带播放，并提供歌词与翻译、评论、听歌排行与微云音乐。",
       "author": "coda-plugins",
-      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/qq.codaplugin?v=1.1.0",
-      "sha256": "a54ead24e9904ba8a87d4334378933d1267a825b1c59e8d048a0db72359503fb",
+      "url": "https://raw.githubusercontent.com/TheSkyAloha/Aloha-plugins/main/plugins/qq.codaplugin?v=1.1.1",
+      "sha256": "4f44aa096e6143b7d7e3aeff5400eee6d4b177a4042763948d5bbfd0d35fb517",
       "channel": "stable",
       "tag": "正式版",
-      "size": 41621
+      "size": 44130
     },
     {
       "id": "spotify",
